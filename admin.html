@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Admin Dashboard Overview - EduPortal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#2b6cee",
+                        "sidebar-navy": "#1E2140",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 bg-sidebar-navy flex flex-col h-full shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h1 class="text-white text-lg font-bold leading-tight">EduPortal</h1>
+<p class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Admin Panel</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1">
+<a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-pimary text-white">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a href="student_management.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Students</span>
+</a>
+<a href="faculty_director.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">account_box</span>
+<span class="text-sm font-medium">Teachers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors" href="finance_record.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-sm font-medium">Revenue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors" href="class_schedule.html">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-sm font-medium">Schedules</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors" href="system_setting.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-white/10 rounded-xl p-4">
+<p class="text-slate-400 text-xs mb-2">Storage Usage</p>
+<div class="w-full bg-white/20 rounded-full h-1.5 mb-2">
+<div class="bg-primary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+<p class="text-white text-xs font-medium">75% of 10GB used</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+<!-- Header -->
+<header class="h-16 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-8 flex items-center justify-between sticky top-0 z-10">
+<div class="flex items-center gap-4 w-1/2">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xl">search</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg pl-10 pr-4 py-2 focus:ring-2 focus:ring-primary text-sm" placeholder="Search for records, reports..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="relative p-2 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-sm font-semibold leading-tight">Admin User</p>
+<p class="text-xs text-slate-500">Super Administrator</p>
+</div>
+<img class="size-9 rounded-full bg-slate-200 border border-slate-200 dark:border-slate-800" data-alt="Admin user profile avatar thumbnail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAFaWfCQ_D40QwAFzK5luox72kVcdXkCtzp82PTI-p_uK_ArQv6QVAS3QFbygLlRUw9EGVWzDz9yHwPfEyDdzhzL_IDFe9922N2RF6Vf7irU-UkbftQEz-Pm62UV_ws8FoJMFUVR9-jHru4xTRuB12W3voIJU_accFF8hNQ1lzYh2DdxZl1fnxCkioPZZTQAZVje8IBHlC9O7HReqr1mT0XQC5asahErDFrNPAJaowcquC17Mq9c1m9QmiWDGtQexXXMHBZciU9jNAl"/>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<!-- KPI Stats -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-primary/10 text-primary rounded-lg">
+<span class="material-symbols-outlined">group</span>
+</div>
+<span class="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-lg">+5%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Total Students</p>
+<h3 class="text-2xl font-bold mt-1">1,240</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-100 text-blue-600 rounded-lg">
+<span class="material-symbols-outlined">person_pin</span>
+</div>
+<span class="px-2 py-1 bg-green-100 text-green-700 text-xs font-bold rounded-lg">+2%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Total Teachers</p>
+<h3 class="text-2xl font-bold mt-1">85</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-emerald-100 text-emerald-600 rounded-lg">
+<span class="material-symbols-outlined">monetization_on</span>
+</div>
+<span class="px-2 py-1 bg-red-100 text-red-700 text-xs font-bold rounded-lg">-1%</span>
+</div>
+<p class="text-slate-500 text-sm font-medium">Total Revenue</p>
+<h3 class="text-2xl font-bold mt-1">$45,200</h3>
+</div>
+<div class="bg-white dark:bg-slate-900 p-6 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-purple-100 text-purple-600 rounded-lg">
+<span class="material-symbols-outlined">pending_actions</span>
+</div>
+</div>
+<p class="text-slate-500 text-sm font-medium">Active Courses</p>
+<h3 class="text-2xl font-bold mt-1">32</h3>
+</div>
+</div>
+<!-- Main Layout Columns -->
+<div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+<!-- Left Column: Recent Activity -->
+<div class="xl:col-span-2 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center">
+<h2 class="text-lg font-bold">Recent Activity</h2>
+<a class="text-primary text-sm font-semibold hover:underline" href="#">View Full Log</a>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="text-slate-500 text-xs uppercase tracking-wider border-b border-slate-100 dark:border-slate-800">
+<th class="px-6 py-4 font-semibold">User</th>
+<th class="px-6 py-4 font-semibold">Role</th>
+<th class="px-6 py-4 font-semibold">Activity Details</th>
+<th class="px-6 py-4 font-semibold">Date</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="size-8 rounded-full" data-alt="Student avatar for user activity log" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxZBaJYlHSotLHSi-SBMvmn3IahbDEd_2uDOrKa-IbyUuU3J51Jh-k6UyPnK2dPb9_GziDIpCkLU4-F-8BVVzh6E1aTaGe0EQYXsZ6fIaFDxGkKpmjFZACe6QqRHUoRjtdcKZ9uu4BgkX3Eg7IYT59BdGLXgPQvl4n2RGUPZSr85mcHWyLXqwPmdbcWWdFeJ3xnGMGGmcj69Lz1av-EgEiGsLkh-YE8xrmNgFG4o-fMLOe--vOpEta4woHsqltoape1Hu1VwTGVTJO"/>
+<span class="text-sm font-medium">Sarah Jenkins</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-400 text-xs font-medium rounded">Student</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Submitted Physics Assignment</td>
+<td class="px-6 py-4 text-sm text-slate-500">2 mins ago</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="size-8 rounded-full" data-alt="Teacher avatar for user activity log" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnCVBJNOJeUDv0Cix-h2PaF0XaKhTFkGCLXPbjuGYDH98FGkqJYh8h0R96aSXHRq4a48Bz1FyocpDctkR-wlRcJ_6cEnCYuI05apTkRxmnp3IrvVmK4REuo0IFXsX1HxRu_pDdMpqQNkhHD71MLWVdMNR7ikMQ1E8kpZ87gL3zBGuon8n-xI2KbljZQ0LaciDOKjNLBNllLQie-XhQG_JA5S818c_JRoCpucrhjUE_eHE9o0P6Vdgw3B0-ElsyShM-o4jt5hZ8va0y"/>
+<span class="text-sm font-medium">Dr. Robert Fox</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-400 text-xs font-medium rounded">Teacher</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Uploaded Mathematics Curriculum</td>
+<td class="px-6 py-4 text-sm text-slate-500">1 hour ago</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="size-8 rounded-full" data-alt="Admin avatar for user activity log" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBgnoH0EtVroMJSNEsUstHOoJC9E-BevYn-MqdktXXestwE9dy_hpk07QxvjFIBGOlmOHbX7x339bNdMxa-e2WndUh8BqmtjEL5cjuEO_SdC5XpU7--iQoGXXBhbP6o5mI4lXB7hQBtishcl4V6I7DC6TpL1DR_1Su2Pvid01vZwidunNfyaqIYmM4TlErqHbwI5C7C7w8Ji4DHJeTrX1FTSDyG8e1AITjPDIbpL4O3FH1wvUk3-RjAqhgiojeEPfSeLm9pw5R01hvX"/>
+<span class="text-sm font-medium">Jane Doe</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-400 text-xs font-medium rounded">Admin</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Approved fee waiver for Student #294</td>
+<td class="px-6 py-4 text-sm text-slate-500">3 hours ago</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img class="size-8 rounded-full" data-alt="Parent avatar for user activity log" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAf-z1dkg9AQNi_toQ3fXbQzs2HqdTaubfRxJDCScqp7o9Pxg-7WTl-ABQGsuGRFeTN8_G3h-DUXzON91cCaPSO9Z2P9A-UmVRrV-4EIToi6U6NMfOhdoigAmFnaR2qgnVva0roki5fmoUO3b44rKqGRjb_wjey_K1EedE8_Ive9NZ6yr1H8kEhNwwdGlVZb3jJFz-ME1vNlaa0ao97j6YgDygGb9L5yB8VyrmHTvYmz7OeOfiVc6v0GeiAvSkT61KOHFOZBfgIUGWJ"/>
+<span class="text-sm font-medium">Michael Smith</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-400 text-xs font-medium rounded">Parent</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Paid Semester 2 fees</td>
+<td class="px-6 py-4 text-sm text-slate-500">5 hours ago</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column: Events & Attendance -->
+<div class="space-y-8">
+<!-- Upcoming Events Widget -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm">
+<div class="p-6 border-b border-slate-200 dark:border-slate-800">
+<h2 class="text-lg font-bold">Upcoming School Events</h2>
+</div>
+<div class="p-6 space-y-4">
+<div class="flex items-start gap-4 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<div class="flex flex-col items-center justify-center bg-primary/10 text-primary rounded-lg min-w-[50px] py-2">
+<span class="text-xs font-bold uppercase">Sep</span>
+<span class="text-lg font-bold">12</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Annual Science Fair</h4>
+<p class="text-xs text-slate-500">Main Hall, 09:00 AM</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<div class="flex flex-col items-center justify-center bg-orange-100 text-orange-600 rounded-lg min-w-[50px] py-2">
+<span class="text-xs font-bold uppercase">Sep</span>
+<span class="text-lg font-bold">15</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Parent-Teacher Meeting</h4>
+<p class="text-xs text-slate-500">Auditorium, 02:30 PM</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-3 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<div class="flex flex-col items-center justify-center bg-emerald-100 text-emerald-600 rounded-lg min-w-[50px] py-2">
+<span class="text-xs font-bold uppercase">Oct</span>
+<span class="text-lg font-bold">04</span>
+</div>
+<div>
+<h4 class="text-sm font-bold">Inter-School Sports</h4>
+<p class="text-xs text-slate-500">City Stadium, All Day</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Attendance Rate Chart -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm p-6">
+<div class="flex justify-between items-center mb-6">
+<h2 class="text-lg font-bold">Attendance Rate</h2>
+<span class="text-sm text-green-600 font-bold">+1.2%</span>
+</div>
+<div class="space-y-4">
+<div class="flex flex-col items-center">
+<span class="text-4xl font-bold">94%</span>
+<span class="text-xs text-slate-500 mt-1">Average Weekly Rate</span>
+</div>
+<div class="flex items-end justify-between h-32 gap-2 px-2">
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/20 rounded-t-sm relative group" style="height: 90%;">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-full opacity-80"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">M</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/20 rounded-t-sm relative" style="height: 85%;">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-full opacity-80"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">T</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/20 rounded-t-sm relative" style="height: 95%;">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-full opacity-80"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">W</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/20 rounded-t-sm relative" style="height: 92%;">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-full opacity-80"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">T</span>
+</div>
+<div class="flex-1 flex flex-col items-center gap-2">
+<div class="w-full bg-primary/20 rounded-t-sm relative" style="height: 88%;">
+<div class="absolute bottom-0 w-full bg-primary rounded-t-sm h-full opacity-80"></div>
+</div>
+<span class="text-[10px] font-bold text-slate-400">F</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>System Settings &amp; Support Hub - EduPortal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a227f",
+"sidebar-navy": "#1E2140",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#121320",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Lexend', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .active-tab { border-bottom: 3px solid #1a227f; color: #1a227f; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-sidebar-navy flex flex-col h-full shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h1 class="text-white text-lg font-bold leading-tight">EduPortal</h1>
+<p class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Admin Panel</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1">
+<a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg  text-slate-300 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a href="attendance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg  text-slate-300 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Attendance</span>
+</a>
+<a href="student_management.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Students</span>
+</a>
+<a href="faculty_director.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">account_box</span>
+<span class="text-sm font-medium">Teachers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors" href="finance_record.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-sm font-medium">Revenue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors" href="class_schedule.html">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-sm font-medium">Schedules</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white" href="system_setting.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-white/10 rounded-xl p-4">
+<p class="text-slate-400 text-xs mb-2">Storage Usage</p>
+<div class="w-full bg-white/20 rounded-full h-1.5 mb-2">
+<div class="bg-primary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+<p class="text-white text-xs font-medium">75% of 10GB used</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="h-16 bg-white dark:bg-background-dark/50 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8">
+<div class="flex items-center gap-4">
+<h2 class="text-lg font-bold">System Settings &amp; Support</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm w-64 focus:ring-2 focus:ring-primary" placeholder="Search configurations..." type="text"/>
+</div>
+<button class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="size-8 rounded-full bg-primary/10 flex items-center justify-center text-primary font-bold text-xs border border-primary/20">
+                        AD
+                    </div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-8">
+<div class="max-w-5xl mx-auto">
+<!-- Title Section -->
+<div class="mb-8">
+<h1 class="text-3xl font-black tracking-tight mb-2">System Settings &amp; Support Hub</h1>
+<p class="text-slate-500 dark:text-slate-400">Configure global parameters, manage platform security, and audit system logs.</p>
+</div>
+<!-- Tabs -->
+<div class="flex border-b border-slate-200 dark:border-slate-800 mb-8 overflow-x-auto whitespace-nowrap">
+<button class="px-6 py-4 text-sm font-bold active-tab border-b-2">General Settings</button>
+<button class="px-6 py-4 text-sm font-bold text-slate-500 hover:text-primary transition-colors">Security</button>
+<button class="px-6 py-4 text-sm font-bold text-slate-500 hover:text-primary transition-colors">API Integrations</button>
+<button class="px-6 py-4 text-sm font-bold text-slate-500 hover:text-primary transition-colors">Role Permissions</button>
+<button class="px-6 py-4 text-sm font-bold text-slate-500 hover:text-primary transition-colors">System Logs</button>
+</div>
+<!-- Configuration Form Sections -->
+<div class="space-y-8">
+<!-- Site Identity Section -->
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800">
+<h3 class="text-lg font-bold">Site Identity</h3>
+<p class="text-sm text-slate-500">Global branding and portal identifiers.</p>
+</div>
+<div class="p-6 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-sm font-semibold">Portal Name</label>
+<input class="w-full p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-primary outline-none" type="text" value="EduPortal Enterprise"/>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold">Support Email Address</label>
+<input class="w-full p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm focus:ring-2 focus:ring-primary outline-none" type="email" value="support@eduportal.io"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-sm font-semibold">Primary Logo</label>
+<div class="flex items-center gap-4">
+<div class="size-16 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center border border-dashed border-slate-300 dark:border-slate-600">
+<span class="material-symbols-outlined text-slate-400">image</span>
+</div>
+<button class="px-4 py-2 text-sm font-bold border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 transition-colors">Upload New Logo</button>
+<button class="px-4 py-2 text-sm font-bold text-red-500 hover:bg-red-50 rounded-lg transition-colors">Remove</button>
+</div>
+</div>
+</div>
+</section>
+<!-- System Preferences Section -->
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800">
+<h3 class="text-lg font-bold">System Preferences</h3>
+<p class="text-sm text-slate-500">Configure default behaviors and user interaction rules.</p>
+</div>
+<div class="p-6 divide-y divide-slate-100 dark:divide-slate-800">
+<div class="flex items-center justify-between py-4">
+<div>
+<p class="font-semibold">Automatic Enrollments</p>
+<p class="text-xs text-slate-500">Allow users to auto-enroll in prerequisite modules.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between py-4">
+<div>
+<p class="font-semibold">Maintenance Mode</p>
+<p class="text-xs text-slate-500">Take the portal offline for everyone except admins.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between py-4">
+<div>
+<p class="font-semibold">Instructor Approvals</p>
+<p class="text-xs text-slate-500">New instructors must be manually approved by an admin.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- System Audit Log Summary -->
+<section class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center">
+<div>
+<h3 class="text-lg font-bold">Recent System Logs</h3>
+<p class="text-sm text-slate-500">Live monitoring of critical system activities.</p>
+</div>
+<button class="text-primary text-sm font-bold hover:underline">View All Logs</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-slate-50 dark:bg-slate-800 text-slate-500 uppercase text-[10px] tracking-widest font-bold">
+<tr>
+<th class="px-6 py-3">Timestamp</th>
+<th class="px-6 py-3">Event</th>
+<th class="px-6 py-3">User</th>
+<th class="px-6 py-3">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr>
+<td class="px-6 py-4 whitespace-nowrap text-slate-500">Oct 24, 2023 - 14:22:10</td>
+<td class="px-6 py-4 font-medium">Database Backup Initiated</td>
+<td class="px-6 py-4">System Automator</td>
+<td class="px-6 py-4"><span class="px-2 py-1 bg-green-100 text-green-700 rounded-md text-xs font-bold uppercase">Success</span></td>
+</tr>
+<tr>
+<td class="px-6 py-4 whitespace-nowrap text-slate-500">Oct 24, 2023 - 13:45:01</td>
+<td class="px-6 py-4 font-medium">Failed Admin Login</td>
+<td class="px-6 py-4 text-red-500">192.168.1.45</td>
+<td class="px-6 py-4"><span class="px-2 py-1 bg-red-100 text-red-700 rounded-md text-xs font-bold uppercase">Warning</span></td>
+</tr>
+<tr>
+<td class="px-6 py-4 whitespace-nowrap text-slate-500">Oct 24, 2023 - 12:30:15</td>
+<td class="px-6 py-4 font-medium">API Key Rotated</td>
+<td class="px-6 py-4">Admin Sarah K.</td>
+<td class="px-6 py-4"><span class="px-2 py-1 bg-blue-100 text-blue-700 rounded-md text-xs font-bold uppercase">Info</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Actions Footer -->
+<div class="mt-8 pt-8 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-4">
+<button class="px-6 py-3 font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">Discard Changes</button>
+<button class="px-8 py-3 bg-primary text-white font-bold rounded-lg hover:bg-primary/90 transition-shadow shadow-lg shadow-primary/20">Save Configurations</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

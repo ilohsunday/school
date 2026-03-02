@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Faculty Directory Management - EduPortal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1726cf",
+"sidebar-navy": "#1E2140",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#111221",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+        .sidebar-active {
+            background-color: rgba(23, 38, 207, 0.1);
+            border-left: 4px solid #1726cf;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="w-64 bg-sidebar-navy flex flex-col h-full shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h1 class="text-white text-lg font-bold leading-tight">EduPortal</h1>
+<p class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Admin Panel</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1">
+<a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg  text-slate-300 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a href="attendance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg  text-slate-300 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Attendance</span>
+</a>
+<a href="student_management.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Students</span>
+</a>
+<a href="faculty_director.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined">account_box</span>
+<span class="text-sm font-medium">Teachers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors" href="finance_record.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-sm font-medium">Revenue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors" href="class_schedule.html">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-sm font-medium">Schedules</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors" href="system_setting.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-white/10 rounded-xl p-4">
+<p class="text-slate-400 text-xs mb-2">Storage Usage</p>
+<div class="w-full bg-white/20 rounded-full h-1.5 mb-2">
+<div class="bg-primary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+<p class="text-white text-xs font-medium">75% of 10GB used</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col overflow-hidden">
+<!-- Header -->
+<header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-8 py-6">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h2 class="text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Teachers Directory</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage all faculty members, their academic assignments, and contact details.</p>
+</div>
+<button class="flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded-lg font-semibold text-sm hover:bg-blue-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined">add</span>
+                    Add New Teacher
+                </button>
+</div>
+</header>
+<!-- Filters and Search -->
+<div class="px-8 py-4 bg-white dark:bg-slate-900 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-4">
+<div class="relative flex-1 min-w-[300px]">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary/50 text-sm" placeholder="Search by name, subject, or email..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                    Subject
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300">
+                    Status: All
+                    <span class="material-symbols-outlined text-sm">expand_more</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-sm">download</span>
+                    Export
+                </button>
+</div>
+</div>
+<!-- Table Content -->
+<div class="flex-1 overflow-auto p-8">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-b border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Teacher Name</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Subjects</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Assigned Classes</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Contact Info</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden border border-slate-100 dark:border-slate-700">
+<img alt="Sarah Jenkins" class="w-full h-full object-cover" data-alt="Portrait of a female teacher Sarah Jenkins" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOqstXw4-84GHV2dQJ3lwJDtsszexU0Cfg4BLqexcDoE5QL6kKkxGWiSmSlUjClu-p6YG0VOkP1DOZ-WLCPHn0FY3MMtmOOAxJ9vIvjUP8VdGS2jBxE3Wsp705Zn85EeoiQWZbPiisIl38VNtT_CCVccVlqfErHujycO-u3Y9AKHKrTbB9wJod8jS9MZBJpFgwU3hhxqdOvguZRGS3TWy3_CXSxgDy1qgnELlNLWwbagM8_I9SSwHTot8W4SZ_jgobp5FwHZnyMkBk"/>
+</div>
+<div>
+<div class="text-sm font-semibold text-slate-900 dark:text-white">Sarah Jenkins</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Senior Lecturer</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase tracking-wider">Mathematics</span>
+<span class="px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 text-[10px] font-bold rounded uppercase tracking-wider">Physics</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">10A, 11B, 12C</td>
+<td class="px-6 py-4">
+<div class="text-sm text-slate-700 dark:text-slate-300 font-medium">s.jenkins@eduportal.com</div>
+<div class="text-xs text-slate-400">+1 (555) 012-3456</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden border border-slate-100 dark:border-slate-700">
+<img alt="Robert Chen" class="w-full h-full object-cover" data-alt="Portrait of male teacher Dr Robert Chen" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDD3Gkb6if3lYUSxc0enT6yrr0VPKnLCxmFOI11vD659V0fmTHm89mMfhJYpMgg85nVPJQHvGB1XQdefzzgFiBz2u8QfXvhLVxVspLZL61j6nUJuOI7JvMh_K0EAdv0Wxl92ORRyQRQDln5-nbjBIHnnfWk82WAQpEOlU-fs6k1xeKFh-SbD8Z6Si3ebBQnCunlleBEW5JIw-QzVlsLph82YCvXCFfBkvzLrpo0FY2cEg9T-EL68FFmysg4QipI7v523kR5f9WXJxM"/>
+</div>
+<div>
+<div class="text-sm font-semibold text-slate-900 dark:text-white">Dr. Robert Chen</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Dept. Head</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase tracking-wider">Chemistry</span>
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase tracking-wider">Biology</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">12D, 12E</td>
+<td class="px-6 py-4">
+<div class="text-sm text-slate-700 dark:text-slate-300 font-medium">r.chen@eduportal.com</div>
+<div class="text-xs text-slate-400">+1 (555) 012-7890</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden border border-slate-100 dark:border-slate-700">
+<img alt="Maria Garcia" class="w-full h-full object-cover" data-alt="Portrait of female teacher Maria Garcia" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXeEZhrpI8u-YU9F3oOXnQaZ0NAWXoGrlKUIaF2F_6zE45hLwFo7t7mkhvEYk1hkHYOp8B62f68yw2A7TgKALfWRKacVzK3RDy5J5X_WjOhFyWlTnUdIYKBB2oyQUZphyrWFpolsyXf_0S_aZwDDqkSVEN6LtQfzYXUnUNvFZIbJbg4YBUfVSI8hddC3keM7Q8wcTZjm4oG5-tKCZpVUt62GxcWyMivv7DmI6UTkSr8YJq_bJnuMj6cyA2Jok3lo9KhxT8Nqn3oaaj"/>
+</div>
+<div>
+<div class="text-sm font-semibold text-slate-900 dark:text-white">Maria Garcia</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Associate Teacher</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase tracking-wider">English</span>
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase tracking-wider">Literature</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">9A, 9B, 10C</td>
+<td class="px-6 py-4">
+<div class="text-sm text-slate-700 dark:text-slate-300 font-medium">m.garcia@eduportal.com</div>
+<div class="text-xs text-slate-400">+1 (555) 012-1122</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400">
+<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                    On Leave
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden border border-slate-100 dark:border-slate-700">
+<img alt="James Wilson" class="w-full h-full object-cover" data-alt="Portrait of male teacher James Wilson" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGiKhj-Fdxi3RUGNlWyvJSjzLQuKMq1xuswXg82lPWe54JbSFaZGpNdCkPZgb7fQiXDmyWU2SfQFqwh0giKZBHyjG-SGsYRxLxWzVgF4k897K7Bf_RQY6_bihy9iKouRNLrjZXA49Gsbvra0UfCdkDBMze9IUuf2HQdmPpWDDfOIT0Fh5-Snw8QHicNPPw3cpJXAy5UxCxSnSLhKcm1ZWzc1wHx83k8a-dRl0qdIYhh2Rs6eyxGy8y58H2t2O5df9UiJk_dtg8lPPs"/>
+</div>
+<div>
+<div class="text-sm font-semibold text-slate-900 dark:text-white">James Wilson</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Lecturer</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase tracking-wider">History</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">11A, 11B</td>
+<td class="px-6 py-4">
+<div class="text-sm text-slate-700 dark:text-slate-300 font-medium">j.wilson@eduportal.com</div>
+<div class="text-xs text-slate-400">+1 (555) 012-3344</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden border border-slate-100 dark:border-slate-700">
+<img alt="Elena Rossi" class="w-full h-full object-cover" data-alt="Portrait of female teacher Elena Rossi" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmB_mtLKKzHAzLy5CfrqoiCtUQW02TKxHVK9VPxxk0pcfQdUGWyiVG4XVmZTKNZwgLAlNUfxpU_KmuHzR9G0H1qZvrQLUV1IBG_2ymnw8EZm5UyFLUhgEvlP_K28RsMuF3nFJeia65BjD0m7K-yG7U8z1vhmJX5d5ixV0yPwmHPi1uEft2v0gX1PVKIfZQX2uNYxx_JRq90wwi-Rkld9vg3OTKcpJ2xO2wOdLz0e08NnyN-3vk06a3OGlStIF2J-iiqEaWBWA4hLDk"/>
+</div>
+<div>
+<div class="text-sm font-semibold text-slate-900 dark:text-white">Elena Rossi</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Art Instructor</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase tracking-wider">Fine Arts</span>
+<span class="px-2 py-1 bg-primary/10 text-primary text-[10px] font-bold rounded uppercase tracking-wider">Design</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">8A, 8B, 9C</td>
+<td class="px-6 py-4">
+<div class="text-sm text-slate-700 dark:text-slate-300 font-medium">e.rossi@eduportal.com</div>
+<div class="text-xs text-slate-400">+1 (555) 012-5566</div>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-500/10 dark:text-emerald-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Active
+                                </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination Footer -->
+<div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<span class="text-xs text-slate-500 dark:text-slate-400">Showing 1 to 5 of 42 teachers</span>
+<div class="flex items-center gap-1">
+<button class="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="px-3 py-1 text-xs font-bold rounded bg-primary text-white">1</button>
+<button class="px-3 py-1 text-xs font-medium rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400">2</button>
+<button class="px-3 py-1 text-xs font-medium rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400">3</button>
+<span class="px-2 text-slate-400">...</span>
+<button class="px-3 py-1 text-xs font-medium rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-400">9</button>
+<button class="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-400">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

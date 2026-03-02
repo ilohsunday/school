@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Student Management Directory - EduPortal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1121d4",
+"sidebar-navy": "#1E2140",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101222",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Lexend', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<div class="flex h-screen overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 bg-sidebar-navy flex flex-col h-full shrink-0">
+<div class="p-6 flex items-center gap-3">
+<div class="size-10 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">school</span>
+</div>
+<div>
+<h1 class="text-white text-lg font-bold leading-tight">EduPortal</h1>
+<p class="text-slate-400 text-xs uppercase tracking-wider font-semibold">Admin Panel</p>
+</div>
+</div>
+<nav class="flex-1 px-4 py-4 space-y-1">
+<a href="index.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg  text-slate-300 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a href="attendance.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg  text-slate-300 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-sm font-medium">Attendance</span>
+</a>
+<a href="student_management.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary text-white">
+<span class="material-symbols-outlined">group</span>
+<span class="text-sm font-medium">Students</span>
+</a>
+<a href="faculty_director.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined">account_box</span>
+<span class="text-sm font-medium">Teachers</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors" href="finance_record.html">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-sm font-medium">Revenue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors" href="class_schedule.html">
+<span class="material-symbols-outlined">calendar_today</span>
+<span class="text-sm font-medium">Schedules</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-300 hover:bg-white/10 transition-colors" href="system_setting.html">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="bg-white/10 rounded-xl p-4">
+<p class="text-slate-400 text-xs mb-2">Storage Usage</p>
+<div class="w-full bg-white/20 rounded-full h-1.5 mb-2">
+<div class="bg-primary h-1.5 rounded-full" style="width: 75%"></div>
+</div>
+<p class="text-white text-xs font-medium">75% of 10GB used</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+<!-- Header -->
+<header class="h-16 flex-shrink-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-8">
+<div class="flex items-center gap-4 flex-1 max-w-xl">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm focus:ring-2 focus:ring-primary/50" placeholder="Search students by name, ID, or email..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<button class="flex items-center gap-2 bg-primary text-white px-4 py-2 rounded-lg text-sm font-bold shadow-lg shadow-primary/20 hover:bg-primary/90 transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+                        Add New Student
+                    </button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 overflow-y-auto p-8">
+<div class="flex flex-col gap-8">
+<!-- Page Title & Quick Filters -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-3xl font-black tracking-tight text-slate-900 dark:text-slate-50">Students</h2>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Directory of all currently enrolled and inactive students.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 cursor-pointer text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+<span>Grade: All</span>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</div>
+<div class="flex items-center gap-2 bg-white dark:bg-slate-900 px-3 py-2 rounded-lg border border-slate-200 dark:border-slate-800 cursor-pointer text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-lg">calendar_today</span>
+<span>2023-24</span>
+<span class="material-symbols-outlined text-lg">expand_more</span>
+</div>
+<button class="p-2 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-400">
+<span class="material-symbols-outlined">download</span>
+</button>
+</div>
+</div>
+<!-- Stats Bar (Extra for robustness) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Students</p>
+<h3 class="text-2xl font-black mt-1">1,284</h3>
+<p class="text-xs text-green-600 font-bold mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span> +12% from last year
+                            </p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Active</p>
+<h3 class="text-2xl font-black mt-1 text-primary">1,240</h3>
+<p class="text-xs text-slate-400 mt-1">96.5% enrollment rate</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">New This Month</p>
+<h3 class="text-2xl font-black mt-1">32</h3>
+<p class="text-xs text-slate-400 mt-1">Pending approval: 5</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+<p class="text-xs font-bold text-slate-500 uppercase tracking-wider">Alumni</p>
+<h3 class="text-2xl font-black mt-1">4,820</h3>
+<p class="text-xs text-slate-400 mt-1">Across 12 cohorts</p>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/50 border-bottom border-slate-200 dark:border-slate-800">
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Student ID</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Name</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Grade/Class</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Enrollment Date</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Status</th>
+<th class="px-6 py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-500">STU-2023-001</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-primary/10 flex items-center justify-center overflow-hidden">
+<img class="size-full object-cover" data-alt="Portrait of Alex Johnson" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB03WLX8PKhbDq7Xhujnzxu1NJd0lBOt_BVaQ41UmePGLIDQGmb3s4lnMf4v3bNaLUL4trJEWsw94Jwl1q39ke71qq4hcjU2kTvKShtRHygwb-TQLmklkG6V5XsDbakiZtnlJb4CU1NiwSa898cv1EuNUs6AAtge4HOkYhhe94MKq-yjks5-l9UKe_ErD5JZODwxYIvcrfJa8pTwI_HVMhd7ZbMKcXppuj8mJUQObapU001dybpZke51taX4xznT3IpSYvgO9uJCa0_"/>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-slate-100">Alex Johnson</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Grade 10 - A</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Sep 12, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                                Active
+                                            </span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1 hover:text-red-500 transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+<button class="p-1 hover:text-slate-900 dark:hover:text-slate-100"><span class="material-symbols-outlined text-lg">more_vert</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-500">STU-2023-002</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden">
+<img class="size-full object-cover" data-alt="Portrait of Sarah Williams" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD70M7UAAw3v7A60wuRlVoFpBqzubz5hQcnkMc-Yqv31O2m6KtuEX1QsxOudRjTWWNZKBfcUY3_q-bVEoMbCo8W3LVAv-FT7UM5XQJN025YMYrhXss9yYTw9sC0dPG5J81NF4bXtkwLKTRcOqleUvxWdkuO_pcsrhqiPTOX6r7-AI5q5kr5XYBaU7JGAZv1Z1BOJUrvvkTsxuC89rYkCPhOYnVTIo8GJ8i9oRD_VYYSZHcrOtk5ZcsPMIu7DXNmdLhY2OASBvFNjDa4"/>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-slate-100">Sarah Williams</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Grade 12 - C</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Aug 24, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                                Active
+                                            </span>
+</td>
+<td class="px-6 py-4 text-sm">
+<div class="flex items-center gap-2 text-slate-400">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1 hover:text-red-500 transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+<button class="p-1 hover:text-slate-900 dark:hover:text-slate-100"><span class="material-symbols-outlined text-lg">more_vert</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-500">STU-2023-003</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden">
+<img class="size-full object-cover" data-alt="Portrait of Michael Brown" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIUcYoelpnWSU_snKRRcqGLbi0d3UqTYb5G3774i866_RMH2pO0x4vajrR_tE9yCRXuEzuWGjvkjV_E5KBQkoI-b3j6PhYHOszJPgnd4z_vbe7dZV1p88DvIB72za5znaAbWvd8s6iDfKATyrX2ZUFXJfa1tAvY2mnYmqZ-C4xEBURfBd4GoWoWZOi4V6mntaNejUsF8sLoAF6BoEd52pbP66QmOTedvLQ5F1ZR5jxruTjMPyXHeXBQsZ6S_0eDfxuUTHUVbBya4W3"/>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-slate-100">Michael Brown</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Grade 9 - B</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Oct 05, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                                                Inactive
+                                            </span>
+</td>
+<td class="px-6 py-4 text-sm">
+<div class="flex items-center gap-2 text-slate-400">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1 hover:text-red-500 transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+<button class="p-1 hover:text-slate-900 dark:hover:text-slate-100"><span class="material-symbols-outlined text-lg">more_vert</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-500">STU-2023-004</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden">
+<img class="size-full object-cover" data-alt="Portrait of Emily Davis" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI-KQVcliVCoFC97a61MLQ6WpugXj49E35U9a1jm46K6ZAaMPAFmMGAcmnv6RXP945rUTY2INRoPllIOh-tsljRJCop4W_336HIcvJtj3wcwcbPeD5ZHs5JnIyDMSj3ZSWajEqm2-B0uQeTijyaS9NgZWL_rIdgdu1SJCMTfvi7K0sVe6qHk_iyHHN24Le9j8m1SFPul-vJI8FS2Fgpy9Zw7ANo_D1VqEjzA4XT1_nfcl8m4ccJCZDMPlopId_HWKAhvcGDhJVLXeq"/>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-slate-100">Emily Davis</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Grade 11 - A</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Sep 01, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                                Active
+                                            </span>
+</td>
+<td class="px-6 py-4 text-sm">
+<div class="flex items-center gap-2 text-slate-400">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1 hover:text-red-500 transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+<button class="p-1 hover:text-slate-900 dark:hover:text-slate-100"><span class="material-symbols-outlined text-lg">more_vert</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-6 py-4 text-sm font-medium text-slate-500">STU-2023-005</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-full bg-slate-200 flex items-center justify-center overflow-hidden">
+<img class="size-full object-cover" data-alt="Portrait of Chris Miller" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhZZO6LUPPveU3uVX_wGf1LeZrh4Kjet5fVoBwHsrHej92nLzRfu3XKXQnsh3QynJ9UTsV1O6jJfrpQuiAOWGo6sb6OfBLVNgKrATg0CgwjmciVU9Tftd08oT6IkbTbMuCETro38X7U5pHXmC-HZLnxaLj4d_R4md8mPDqsnGnD_96R3JUCCQxywJKb89lT15zKl6n79T_jHjW_zCH-7ySEbc0CoRXfkfN37stNjh6-fDYmTngj_yN1e9NDF40_4DVRDdeehE2YvDi"/>
+</div>
+<span class="text-sm font-bold text-slate-900 dark:text-slate-100">Chris Miller</span>
+</div>
+</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Grade 10 - B</td>
+<td class="px-6 py-4 text-sm text-slate-600 dark:text-slate-400">Sep 05, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-bold bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                                Active
+                                            </span>
+</td>
+<td class="px-6 py-4 text-sm">
+<div class="flex items-center gap-2 text-slate-400">
+<button class="p-1 hover:text-primary transition-colors"><span class="material-symbols-outlined text-lg">edit</span></button>
+<button class="p-1 hover:text-red-500 transition-colors"><span class="material-symbols-outlined text-lg">delete</span></button>
+<button class="p-1 hover:text-slate-900 dark:hover:text-slate-100"><span class="material-symbols-outlined text-lg">more_vert</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+<p class="text-xs font-bold text-slate-500 uppercase">Showing 1 to 5 of 1,284 results</p>
+<div class="flex items-center gap-2">
+<button class="size-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 cursor-not-allowed">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="size-8 rounded bg-primary text-white flex items-center justify-center text-xs font-bold">1</button>
+<button class="size-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800">2</button>
+<button class="size-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800">3</button>
+<span class="text-slate-400">...</span>
+<button class="size-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-xs font-bold hover:bg-slate-50 dark:hover:bg-slate-800">257</button>
+<button class="size-8 rounded border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>
